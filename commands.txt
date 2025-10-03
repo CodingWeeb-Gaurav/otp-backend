@@ -1,0 +1,19 @@
+restarting locally:
+Open docker desktop
+Go to project folder location in terminal (VScode) or powershell
+docker compose up -d
+docker ps
+
+testing the email:
+
+iwr http://localhost:8000/send-otp `
+  -Method POST `
+  -ContentType "application/json" `
+  -Body '{"email":"gauravkumar@techgropse.com"}'
+
+verify the otp
+
+iwr http://localhost:8000/verify-otp `
+  -Method POST `
+  -ContentType "application/json" `
+  -Body '{"email":"gauravkumar@techgropse.com","otp":"133762"}'
